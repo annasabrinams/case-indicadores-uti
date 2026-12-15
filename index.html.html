@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case de Portfólio — Metodologia de Coleta e Indicadores de UTI</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --primary: #1b4332;
+      --primary-light: #2d6a4f;
+      --accent: #d4a373;
+      --bg: #f8faf9;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
+    }
+    header h1 {
+      font-size: 2.2rem;
+      max-width: 820px;
+      margin: 0 auto 1rem;
+      line-height: 1.25;
+    }
+    header p {
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      opacity: 0.92;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: -2rem;
+      margin-bottom: 2.5rem;
+    }
+    .meta-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+    .meta-card span {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+    .meta-card strong {
+      font-size: 0.98rem;
+      color: var(--primary);
+    }
+    section {
+      margin-bottom: 3rem;
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .step-box {
+      background: #f4f7f5;
+      border-radius: 10px;
+      padding: 1.25rem;
+      border: 1px solid #e1ebe5;
+    }
+    .step-box h3 {
+      color: var(--primary);
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .chart-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .chart-box h3 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) { background-color: #f8faf9; }
+    .notice {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-top: 1.5rem;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">Case de Processos, Dados &amp; Apresentação Executiva</div>
+      <h1>Metodologia de Coleta Diária e Apresentação de Indicadores em UTIs</h1>
+      <p>Estruturação completa do fluxo de registro diário em Google Planilhas e consolidação mensal em Google Apresentações para apoio à tomada de decisão baseada em evidências.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="meta-grid">
+      <div class="meta-card">
+        <span>Meu Papel</span>
+        <strong>Idealização do Método, Planilha &amp; Slides (Secretária)</strong>
+      </div>
+      <div class="meta-card">
+        <span>Demanda &amp; Público</span>
+        <strong>Coordenação da UTI &amp; Coordenação de Fisioterapia</strong>
+      </div>
+      <div class="meta-card">
+        <span>Cadência &amp; SLA</span>
+        <strong>Coleta Diária (&gt;12h) • Entrega até o Dia 5</strong>
+      </div>
+      <div class="meta-card">
+        <span>Ferramentas</span>
+        <strong>Google Planilhas &amp; Google Apresentações</strong>
+      </div>
+    </div>
+
+    <section>
+      <h2>1. Contexto e Objetivo</h2>
+      <div class="card">
+        <p>A necessidade nasceu de uma solicitação da coordenação da UTI para a coordenação de fisioterapia, buscando acompanhar de forma estruturada o desempenho assistencial e operacional das unidades de terapia intensiva. Como não havia um fluxo padronizado estabelecido, fui acionada como secretária para apoiar na solução e implementei o método do zero a partir dos meus conhecimentos.</p>
+        <p style="margin-top: 0.85rem;"><strong>Objetivo principal:</strong> Monitorar, avaliar e melhorar a qualidade, segurança, eficiência e resultados do cuidado intensivo, fornecendo indicadores mensais confiáveis para decisões baseadas em evidências.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Como o Método Funciona</h2>
+      <div class="steps-grid">
+        <div class="step-box">
+          <h3>Coleta Diária após o Meio-Dia</h3>
+          <p>O preenchimento ocorre todos os dias após as 12h em campos fixos separados por data, evitando o acúmulo de registros e reduzindo erros no fechamento.</p>
+        </div>
+        <div class="step-box">
+          <h3>Consolidação Estruturada</h3>
+          <p>Os registros diários são agrupados automaticamente em totais, médias e taxas percentuais mensais no Google Planilhas.</p>
+        </div>
+        <div class="step-box">
+          <h3>Entrega até o Dia 5</h3>
+          <p>Com a base sempre atualizada dia a dia, o fechamento no último dia do mês permite apresentar os slides no máximo até o dia 5 do mês subsequente.</p>
+        </div>
+        <div class="step-box">
+          <h3>Base Reutilizável</h3>
+          <p>A estrutura tabular limpa permite conectar os mesmos indicadores em apresentações, painéis de BI ou aplicações web demonstrativas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Visualização dos Indicadores Consolidados</h2>
+      <div class="charts-grid">
+        <div class="chart-box">
+          <h3>Total de Pacientes por Mês (UTI 1 vs UTI 2)</h3>
+          <canvas id="pacientesChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Taxa de Uso de Ventilação Mecânica (%)</h3>
+          <canvas id="vmChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Taxa de Extubados (%)</h3>
+          <canvas id="extubChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Taxa de Mobilização (%)</h3>
+          <canvas id="mobilChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 1.5rem;">
+        <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Tabela Resumo Mensal (Série Histórica)</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Mês</th>
+                <th>UTI 1 Pacientes</th>
+                <th>UTI 1 Taxa VM</th>
+                <th>UTI 1 Extubação</th>
+                <th>UTI 1 Mobilização</th>
+                <th>UTI 2 Pacientes</th>
+                <th>UTI 2 Taxa VM</th>
+                <th>UTI 2 Extubação</th>
+                <th>UTI 2 Mobilização</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaResumo"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>Nota de Privacidade e Governança (LGPD):</strong> Todos os dados pessoais de pacientes e registros nominais foram integralmente removidos. Os gráficos e tabelas apresentados nesta página utilizam exclusivamente séries agregadas e sanitizadas para demonstração metodológica no portfólio.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Desenvolvido para Portfólio Profissional • Estruturação de Dados e Apresentação Executiva
+    </div>
+  </footer>
+
+  <script>
+    const meses = ["FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
+    const uti1Pac = [69, 57, 75, 83, 76, 62, 84, 88, 78, 76, 82];
+    const uti2Pac = [49, 75, 49, 51, 42, 51, 70, 59, 58, 54, 57];
+    const uti1Vm = [43.48, 24.56, 34.67, 28.92, 17.11, 11.29, 20.24, 29.76, 21.43, 26.19, 21.43];
+    const uti2Vm = [51.02, 6.67, 24.49, 47.06, 9.52, 11.76, 35.71, 5.08, 3.45, 5.56, 5.26];
+    const uti1Ext = [93.33, 92.86, 88.46, 83.33, 92.31, 85.71, 88.24, 68.00, 73.68, 86.36, 83.33];
+    const uti2Ext = [80.00, 60.00, 58.33, 60.00, 25.00, 66.67, 33.33, 0.00, 50.00, 33.33, 66.67];
+    const uti1Mob = [100.00, 99.55, 96.33, 96.53, 99.53, 95.05, 97.73, 98.09, 98.41, 94.16, 98.08];
+    const uti2Mob = [97.96, 80.79, 83.88, 97.03, 93.50, 92.79, 99.25, 98.11, 98.88, 99.18, 96.93];
+
+    const tbody = document.getElementById("tabelaResumo");
+    meses.forEach((m, i) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${m}</strong></td>
+        <td>${uti1Pac[i]}</td>
+        <td>${uti1Vm[i].toFixed(2)}%</td>
+        <td>${uti1Ext[i].toFixed(2)}%</td>
+        <td>${uti1Mob[i].toFixed(2)}%</td>
+        <td>${uti2Pac[i]}</td>
+        <td>${uti2Vm[i].toFixed(2)}%</td>
+        <td>${uti2Ext[i].toFixed(2)}%</td>
+        <td>${uti2Mob[i].toFixed(2)}%</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    const commonOpts = { responsive: true, plugins: { legend: { position: "bottom" } } };
+
+    new Chart(document.getElementById("pacientesChart"), {
+      type: "bar",
+      data: {
+        labels: meses,
+        datasets: [
+          { label: "UTI 1", data: uti1Pac, backgroundColor: "#1b4332" },
+          { label: "UTI 2", data: uti2Pac, backgroundColor: "#d4a373" }
+        ]
+      },
+      options: commonOpts
+    });
+
+    new Chart(document.getElementById("vmChart"), {
+      type: "line",
+      data: {
+        labels: meses,
+        datasets: [
+          { label: "UTI 1 (%)", data: uti1Vm, borderColor: "#1b4332", tension: 0.3 },
+          { label: "UTI 2 (%)", data: uti2Vm, borderColor: "#d4a373", tension: 0.3 }
+        ]
+      },
+      options: commonOpts
+    });
+
+    new Chart(document.getElementById("extubChart"), {
+      type: "line",
+      data: {
+        labels: meses,
+        datasets: [
+          { label: "UTI 1 (%)", data: uti1Ext, borderColor: "#2d6a4f", tension: 0.3 },
+          { label: "UTI 2 (%)", data: uti2Ext, borderColor: "#bc6c25", tension: 0.3 }
+        ]
+      },
+      options: commonOpts
+    });
+
+    new Chart(document.getElementById("mobilChart"), {
+      type: "bar",
+      data: {
+        labels: meses,
+        datasets: [
+          { label: "UTI 1 (%)", data: uti1Mob, backgroundColor: "#2d6a4f" },
+          { label: "UTI 2 (%)", data: uti2Mob, backgroundColor: "#95d5b2" }
+        ]
+      },
+      options: commonOpts
+    });
+  </script>
+</body>
+</html>
